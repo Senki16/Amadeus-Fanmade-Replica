@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --amadeus-orange: #FF6B00;
+  --amadeus-bg: #0C0C0C;
+  --amadeus-text: #FF6B00;
+  --amadeus-dim: rgba(255, 107, 0, 0.4);
+}
+
+body {
+  background-color: var(--amadeus-bg);
+  color: var(--amadeus-text);
+  font-family: var(--font-mono);
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+/* CRT Scanlines and Flicker */
+.crt::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 999;
+  background-size: 100% 4px, 3px 100%;
+  pointer-events: none;
+}
+
+.crt::after {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: rgba(18, 16, 16, 0.1);
+  opacity: 0;
+  z-index: 1000;
+  pointer-events: none;
+  animation: flicker 0.15s infinite;
+}
+
+@keyframes flicker {
+  0% { opacity: 0.27861; }
+  5% { opacity: 0.34769; }
+  10% { opacity: 0.23604; }
+  15% { opacity: 0.90626; }
+  20% { opacity: 0.18128; }
+  25% { opacity: 0.83891; }
+  30% { opacity: 0.65583; }
+  35% { opacity: 0.57807; }
+  40% { opacity: 0.26559; }
+  45% { opacity: 0.84693; }
+  50% { opacity: 0.96019; }
+  55% { opacity: 0.08523; }
+  60% { opacity: 0.71056; }
+  65% { opacity: 0.18128; }
+  70% { opacity: 0.23604; }
+  75% { opacity: 0.34769; }
+  80% { opacity: 0.27861; }
+  85% { opacity: 1.0; }
+  90% { opacity: 0.34769; }
+  95% { opacity: 0.27861; }
+  100% { opacity: 0.34769; }
+}
+
+.glow {
+  text-shadow: 0 0 10px var(--amadeus-orange), 0 0 20px var(--amadeus-orange);
+}
+
+.border-amadeus {
+  border: 1px solid var(--amadeus-orange);
+}
+
+.bg-amadeus-dim {
+  background-color: var(--amadeus-dim);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--amadeus-orange);
+}
